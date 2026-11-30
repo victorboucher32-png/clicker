@@ -1,0 +1,69 @@
+Let's make a game!
+	name:Ferrero Rocher Clicker
+	by:Votre Nom
+	desc:Cliquez sur le rocher doré pour bâtir un empire de chocolat et de noisettes !
+	created:28/11/2026
+	version:1
+
+Settings
+	building cost increase:115%
+	building cost refund:50%
+
+Layout
+	use default
+
+Resources
+	*rocher
+		name:Ferrero Rocher|Ferrero Rochers
+		desc:Une sphère croustillante au chocolat, noisette et papier doré.
+		show earned
+
+Buttons
+	*boutonRocher
+		name:Produire un Ferrero Rocher
+		desc:Cliquez ici pour récolter un rocher doré !
+		on click:yield 1 rocher
+		class:bigButton hasFlares
+
+Buildings
+	*curseur
+		name:Curseur|Curseurs
+		desc:Clique automatiquement pour vous toutes les 5 secondes.
+		on tick:yield 0.2 rocher
+		cost:15 rocher
+
+	*ecureuil
+		name:Écureuil trieur|Écureuils trieurs
+		desc:Sélectionne les meilleures noisettes du Piémont.
+		on tick:yield 1.5 rocher
+		cost:100 rocher
+		req:1 curseur
+
+	*chocolatier
+		name:Maître chocolatier|Maîtres chocolatiers
+		desc:Enrobe délicatement chaque gaufrette de chocolat au lait.
+		on tick:yield 10 rocher
+		cost:1100 rocher
+		req:1 ecureuil
+
+	*ambassadeur
+		name:Réception de l'Ambassadeur|Réceptions de l'Ambassadeur
+		desc:Une pyramide dorée qui impressionne tous les invités.
+		on tick:yield 80 rocher
+		cost:12000 rocher
+		req:1 chocolatier
+
+Upgrades
+	*gantBlanc
+		name:Gant blanc de majordome
+		desc:Les curseurs sont <b>2 fois</b> plus rapides.
+		passive:multiply yield of curseur by 2
+		cost:100 rocher
+		req:5 curseur
+
+	*papierOr
+		name:Papier doré triple épaisseur
+		desc:Vos clics rapportent <b>2 fois</b> plus de rochers.
+		passive:multiply yield of boutonRocher by 2
+		cost:150 rocher
+		req:25 rocher:earned
